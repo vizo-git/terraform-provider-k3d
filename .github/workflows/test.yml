@@ -15,6 +15,9 @@ on:
   # change.
   # schedule:
   #   - cron: '0 13 * * *'
+  workflow_dispatch:
+
+
 jobs:
   # ensure the code builds...
   build:
@@ -26,7 +29,7 @@ jobs:
     - name: Set up Go
       uses: actions/setup-go@v5
       with:
-        go-version: '1.22'
+        go-version: '1.26.3'
       id: go
 
     - name: Check out code into the Go module directory
@@ -54,12 +57,14 @@ jobs:
           - '1.0.10'
           - '1.1.7'
           - '1.2.0'
+          - '1.17.3'
+
     steps:
 
     - name: Set up Go
       uses: actions/setup-go@v5
       with:
-        go-version: '1.22'
+        go-version: '1.26.3'
       id: go
 
     - name: Check out code into the Go module directory
